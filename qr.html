@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code trái tim</title>
+  <script src="https://unpkg.com/qr-code-styling/lib/qr-code-styling.js"></script>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: #fff0f5;
+    }
+    h1 {
+      color: #e63946;
+    }
+    #canvas {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>QR Code trái tim ❤️</h1>
+  <p>Quét mã để vào website chính.</p>
+  <div id="canvas"></div>
+
+  <script>
+    const qrCode = new QRCodeStyling({
+      width: 300,
+      height: 300,
+      type: "svg",
+      data: "https://tenban.github.io/T-NG-CH-H-H-/", //
+      dotsOptions: {
+        type: "rounded",
+        color: "#e63946"
+      },
+      backgroundOptions: {
+        color: "#fff"
+      },
+      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Heart_coraz%C3%B3n.svg/1024px-Heart_coraz%C3%B3n.svg.png",
+      imageOptions: {
+        crossOrigin: "anonymous",
+        margin: 10
+      }
+    });
+
+    qrCode.append(document.getElementById("canvas"));
+  </script>
+</body>
+</html>
